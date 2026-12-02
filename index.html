@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naufal Abdul Fatwa — Portofolio Profesional</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter untuk tipografi minimalis modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons untuk ikon minimalis & bersih -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Konfigurasi Kustom Warna & Font Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        pastelPink: {
+                            50: '#FFF5F7',
+                            100: '#FFE4E9',
+                            200: '#FECDD6',
+                            300: '#FDA4B4',
+                            500: '#F43F5E',
+                            700: '#BE123C',
+                        },
+                        softYellow: {
+                            50: '#FEFCE8',
+                            100: '#FEF9C3',
+                            200: '#FEF08A',
+                            300: '#FDE047',
+                            600: '#CA8A04',
+                            800: '#854D0E',
+                        },
+                        creamBg: '#FFFCF9',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(244, 63, 94, 0.08)',
+                        'card': '0 4px 20px -2px rgba(0, 0, 0, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar & Efek Halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFCF9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FECDD6;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FDA4B4;
+        }
+        .blob-shape {
+            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+            animation: morph 8s ease-in-out infinite;
+        }
+        @keyframes morph {
+            0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        /* Aturan Cetak Khusus untuk Unduh CV PDF (ATS-Friendly & Rapi 1 Halaman) */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 1.2cm 1.4cm;
+            }
+            body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                font-size: 10pt !important;
+            }
+            /* Sembunyikan elemen web interaktif saat dicetak menjadi CV */
+            #web-portfolio, #toast {
+                display: none !important;
+            }
+            /* Tampilkan tata letak CV ATS bersih */
+            #printable-cv {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-creamBg text-slate-800 antialiased selection:bg-pastelPink-200 selection:text-pastelPink-700 overflow-x-hidden">
+
+    <!-- Wadah Utama Website Interaktif -->
+    <div id="web-portfolio">
+
+    <!-- Notifikasi Toast (Pengganti alert() untuk salin kontak) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 text-sm font-medium">
+            <i class="ph-fill ph-check-circle text-softYellow-300 text-lg"></i>
+            <span id="toast-message">Tersalin ke papan klip!</span>
+        </div>
+    </div>
+
+    <!-- Navigasi Sticky Minimalis -->
+    <header class="sticky top-0 z-40 bg-creamBg/80 backdrop-blur-md border-b border-pastelPink-100/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Inisial -->
+                <a href="#hero" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pastelPink-200 to-softYellow-200 flex items-center justify-center font-heading font-bold text-slate-800 text-lg shadow-sm group-hover:scale-105 transition-transform">
+                        N.
+                    </div>
+                    <span class="font-heading font-bold text-lg tracking-tight text-slate-800">Naufal<span class="text-pastelPink-500">.</span></span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#tentang" class="hover:text-pastelPink-500 transition-colors">Profil</a>
+                    <a href="#pengalaman" class="hover:text-pastelPink-500 transition-colors">Pengalaman</a>
+                    <a href="#keterampilan" class="hover:text-pastelPink-500 transition-colors">Keterampilan</a>
+                    <a href="#pendidikan" class="hover:text-pastelPink-500 transition-colors">Pendidikan & Sertifikasi</a>
+                </nav>
+
+                <!-- Tombol CTA Kontak & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="downloadCV()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-softYellow-100 hover:bg-softYellow-200 border border-softYellow-200 text-slate-800 font-semibold text-sm transition-all cursor-pointer">
+                        <i class="ph-bold ph-download-simple text-softYellow-800"></i>
+                        <span>Unduh CV</span>
+                    </button>
+                    <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pastelPink-100 hover:bg-pastelPink-200 text-pastelPink-700 font-medium text-sm transition-all">
+                        <span>Hubungi Saya</span>
+                        <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                    
+                    <!-- Hamburger Button Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-softYellow-100 text-slate-700 hover:bg-softYellow-200 transition-colors">
+                        <i class="ph ph-list text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-pastelPink-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-pastelPink-50 font-medium">Profil Profesional</a>
+            <a href="#pengalaman" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-pastelPink-50 font-medium">Pengalaman Kerja & PKL</a>
+            <a href="#keterampilan" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-pastelPink-50 font-medium">Keterampilan & Lab</a>
+            <a href="#pendidikan" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-pastelPink-50 font-medium">Pendidikan & Sertifikasi</a>
+            <button onclick="downloadCV()" class="mobile-link w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-softYellow-100 text-slate-800 font-semibold mt-2">
+                <i class="ph-bold ph-download-simple"></i>
+                <span>Unduh CV (PDF)</span>
+            </button>
+            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl bg-pastelPink-100 text-pastelPink-700 font-semibold text-center mt-2">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden">
+            <!-- Dekorasi Latar Belakang Lembut (Pastel Pink & Soft Yellow) -->
+            <div class="absolute top-10 -left-20 w-72 h-72 bg-pastelPink-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 pointer-events-none"></div>
+            <div class="absolute bottom-10 -right-20 w-80 h-80 bg-softYellow-100 rounded-full mix-blend-multiply filter blur-3xl opacity-80 pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Kolom Kiri: Tagline, Nama & Pengantar -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <!-- Badge Tagline Utama -->
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-softYellow-100 border border-softYellow-200 text-softYellow-800 text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+                            <i class="ph-fill ph-sparkle text-pastelPink-500"></i>
+                            <span>A journey of Knowledge, Care & Impact</span>
+                        </div>
+
+                        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+                            Halo, Saya <br class="hidden sm:inline">
+                            <span class="relative inline-block">
+                                <span class="relative z-10 text-slate-900">Naufal Abdul Fatwa</span>
+                                <span class="absolute bottom-2 left-0 w-full h-3.5 bg-pastelPink-200/80 -z-0 rounded-md"></span>
+                            </span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl font-medium text-pastelPink-700">
+                            Sarjana Teknologi Pangan (S.TP.) &bull; Yogyakarta, Indonesia
+                        </p>
+
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Menggabungkan ketelitian ilmiah di bidang teknologi pangan dengan dedikasi tinggi pada standar operasional (SOP), manajemen logistik, serta pelayanan pelanggan yang empatik dan berdampak.
+                        </p>
+
+                        <!-- Tombol Aksi Utama -->
+                        <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                            <button onclick="downloadCV()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base shadow-soft transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="ph-bold ph-file-pdf text-pastelPink-300 text-xl"></i>
+                                <span>Unduh CV (PDF)</span>
+                            </button>
+                            <a href="#pengalaman" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-pastelPink-100 hover:bg-pastelPink-200 text-pastelPink-700 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                                <span>Lihat Pengalaman</span>
+                                <i class="ph-bold ph-arrow-down"></i>
+                            </a>
+                            <a href="https://wa.me/6281266633792" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-softYellow-100 hover:bg-softYellow-200 border border-softYellow-200 text-slate-800 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                                <i class="ph-fill ph-whatsapp-logo text-emerald-600 text-xl"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Kartu Visual Minimalis & Sorotan Utama -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm">
+                            <!-- Latar Bentuk Organik Pastel -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-pastelPink-200 to-softYellow-200 blob-shape transform rotate-3 scale-105 opacity-70"></div>
+                            
+                            <!-- Kartu Profil Minimalis dengan Foto Tertanam -->
+                            <div class="relative bg-white/95 backdrop-blur-sm border border-pastelPink-100 rounded-3xl p-7 shadow-soft space-y-6">
+                                <div class="flex items-center gap-4">
+                                    <!-- Bingkai Foto Profil (Klik untuk ganti foto jika diperlukan) -->
+                                    <div onclick="document.getElementById('photo-uploader').click()" title="Klik untuk mengganti foto profil" class="relative group w-20 h-20 rounded-2xl bg-gradient-to-br from-pastelPink-100 to-softYellow-100 border-2 border-pastelPink-200 overflow-hidden shrink-0 shadow-sm cursor-pointer">
+                                        <img 
+                                            id="profile-photo"
+                                            src="foto-naufal.jpg" 
+                                            alt="Foto Profil Naufal Abdul Fatwa" 
+                                            class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                                            onerror="renderEmbeddedAvatar(this)"
+                                        >
+                                        <!-- Overlay Ikon Kamera saat Hover -->
+                                        <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium">
+                                            <i class="ph-bold ph-camera text-base"></i>
+                                        </div>
+                                        <input type="file" id="photo-uploader" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-softYellow-600 bg-softYellow-50 px-2.5 py-1 rounded-lg border border-softYellow-200">Siap Berkarya</span>
+                                        <h2 class="font-heading font-bold text-slate-900 text-lg mt-1">Lulusan UAD 2026</h2>
+                                        <p class="text-xs text-slate-500">Teknologi Pangan &bull; IPK 3,42</p>
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-slate-100 pt-5 space-y-3.5">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-slate-500 flex items-center gap-2">
+                                            <i class="ph-fill ph-flask text-pastelPink-500"></i> Mutu & Lab Pangan
+                                        </span>
+                                        <span class="font-semibold text-slate-800">CPPOB & Analisis</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-slate-500 flex items-center gap-2">
+                                            <i class="ph-fill ph-package text-softYellow-600"></i> Logistik & Gudang
+                                        </span>
+                                        <span class="font-semibold text-slate-800">Inbound & Outbound</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-slate-500 flex items-center gap-2">
+                                            <i class="ph-fill ph-translate text-pastelPink-500"></i> Skor ADEPT (English)
+                                        </span>
+                                        <span class="font-semibold text-slate-800">524 / Valid 2027</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-pastelPink-50/70 rounded-2xl p-4 flex items-center gap-3 border border-pastelPink-100">
+                                    <i class="ph-fill ph-map-pin text-pastelPink-500 text-xl shrink-0"></i>
+                                    <div class="text-xs text-slate-600">
+                                        Berbasis di <strong class="text-slate-800">Yogyakarta, Indonesia</strong>. Terbuka untuk peluang di industri pangan, QA/QC, operasional, & administrasi.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PROFIL PROFESIONAL (3 PILAR TAGLINE) -->
+        <section id="tentang" class="py-16 lg:py-24 bg-white border-y border-pastelPink-100/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center space-y-4 mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-pastelPink-500">Tentang Saya</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900">Profil Profesional</h2>
+                    <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+                        Lulusan Sarjana Teknologi Pangan Universitas Ahmad Dahlan (2026) dengan IPK 3,42. Berpengalaman dalam operasional gudang, pelayanan pelanggan, penjualan digital, dan praktik kerja di industri pangan. Terbiasa mengikuti SOP, memeriksa serta menangani barang, mencatat transaksi, menggunakan Microsoft Office, dan mengoperasikan peralatan laboratorium.
+                    </p>
+                </div>
+
+                <!-- 3 Kartu Nilai Utama berdasarkan Tagline -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Pillar 1: Knowledge -->
+                    <div class="p-7 rounded-3xl bg-pastelPink-50/60 border border-pastelPink-100 hover:shadow-card transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-pastelPink-200/70 text-pastelPink-700 flex items-center justify-center text-2xl mb-5">
+                            <i class="ph-duotone ph-microscope"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Knowledge</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Penguasaan prinsip Teknologi Pangan, standar higiene & sanitasi (CPPOB), identifikasi akar masalah (Fishbone Diagram), serta pengujian laboratorium analitik.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2: Care -->
+                    <div class="p-7 rounded-3xl bg-softYellow-50/80 border border-softYellow-200/80 hover:shadow-card transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-softYellow-200/80 text-softYellow-800 flex items-center justify-center text-2xl mb-5">
+                            <i class="ph-duotone ph-heart-half"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Care</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Ketelitian tinggi dalam pemeriksaan fisik barang, kepatuhan ketat terhadap prosedur keselamatan kerja, serta keramahan dalam melayani kebutuhan dan pertanyaan pelanggan.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3: Impact -->
+                    <div class="p-7 rounded-3xl bg-gradient-to-br from-pastelPink-50 to-softYellow-50 border border-pastelPink-100 hover:shadow-card transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-white text-slate-800 shadow-sm flex items-center justify-center text-2xl mb-5">
+                            <i class="ph-duotone ph-trend-up"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Impact</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Menjaga produktivitas tim operasional logistik, akurasi pencatatan transaksi e-commerce, serta memberikan rekomendasi perbaikan nyata pada lini produksi pangan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PENGALAMAN KERJA & PRAKTIK KERJA LAPANGAN -->
+        <section id="pengalaman" class="py-16 lg:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-softYellow-600">Rekam Jejak</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-1">Pengalaman Kerja & Industri</h2>
+                    </div>
+                    <p class="text-sm text-slate-500 max-w-md">
+                        Perjalanan karier lintas bidang yang membentuk kedisiplinan SOP, ketelitian data, dan pelayanan prima.
+                    </p>
+                </div>
+
+                <!-- Timeline Pengalaman -->
+                <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-pastelPink-200 before:via-softYellow-200 before:to-pastelPink-200">
+                    
+                    <!-- Item 1: Carwash Attendant -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-creamBg bg-pastelPink-200 text-pastelPink-700 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <i class="ph-fill ph-sparkle text-sm"></i>
+                        </div>
+                        <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-3xl border border-pastelPink-100 shadow-card hover:border-pastelPink-300 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-pastelPink-50 text-pastelPink-700">Sep – Nov 2026</span>
+                                <span class="text-xs text-slate-400">Bantul, Yogyakarta</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Carwash Attendant</h3>
+                            <p class="text-sm font-medium text-slate-500 mb-3">Atisamudro Carwash - Gabusan</p>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-pastelPink-500 mt-1 shrink-0"></i>
+                                    <span>Membersihkan bagian eksterior dan interior kendaraan sesuai standar pelayanan.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-pastelPink-500 mt-1 shrink-0"></i>
+                                    <span>Mengoperasikan peralatan sesuai prosedur keselamatan serta menjaga kebersihan area kerja.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-pastelPink-500 mt-1 shrink-0"></i>
+                                    <span>Memastikan kualitas hasil pencucian dan memberikan pelayanan ramah kepada pelanggan.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Independent Online Seller -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-creamBg bg-softYellow-200 text-softYellow-800 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <i class="ph-fill ph-storefront text-sm"></i>
+                        </div>
+                        <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-3xl border border-softYellow-200 shadow-card hover:border-softYellow-300 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-softYellow-100 text-softYellow-800">Agu 2025 – Jul 2026</span>
+                                <span class="text-xs text-slate-400">Digital & E-Commerce</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Independent Online Seller</h3>
+                            <p class="text-sm font-medium text-slate-500 mb-3">Digital Goods & E-Commerce</p>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-softYellow-600 mt-1 shrink-0"></i>
+                                    <span>Mengelola penjualan item virtual, pembaruan stok secara berkala, dan informasi harga melalui platform digital.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-softYellow-600 mt-1 shrink-0"></i>
+                                    <span>Mencatat transaksi secara akurat, melayani pembeli dengan responsif, serta menangani pertanyaan dan keluhan pelanggan.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Warehouse Operations Staff -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-creamBg bg-pastelPink-200 text-pastelPink-700 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <i class="ph-fill ph-package text-sm"></i>
+                        </div>
+                        <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-3xl border border-pastelPink-100 shadow-card hover:border-pastelPink-300 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-pastelPink-50 text-pastelPink-700">Jul 2023 – Agu 2024</span>
+                                <span class="text-xs text-slate-400">Logistik</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Warehouse Operations Staff</h3>
+                            <p class="text-sm font-medium text-slate-500 mb-3">Shopee Express</p>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-pastelPink-500 mt-1 shrink-0"></i>
+                                    <span>Menangani proses <em>inbound</em>, penerimaan, pemeriksaan fisik, dan verifikasi barang masuk.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-pastelPink-500 mt-1 shrink-0"></i>
+                                    <span>Melaksanakan <em>outbound</em>, penyortiran, pengelompokan paket, dan <em>bagging</em> sesuai SOP.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-pastelPink-500 mt-1 shrink-0"></i>
+                                    <span>Menjaga ketelitian data inventaris, target produktivitas, dan koordinasi efektif dengan tim operasional.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Praktik Kerja Lapangan (Industri Pangan) -->
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-creamBg bg-softYellow-200 text-softYellow-800 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <i class="ph-fill ph-factory text-sm"></i>
+                        </div>
+                        <div class="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-gradient-to-br from-white to-softYellow-50/50 p-6 rounded-3xl border border-softYellow-200 shadow-card hover:border-softYellow-300 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-softYellow-100 text-softYellow-800">Apr – Jul 2023</span>
+                                <span class="text-xs font-semibold text-pastelPink-700 bg-pastelPink-50 px-2.5 py-0.5 rounded-full">Praktik Kerja Lapangan</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Quality & Production Intern</h3>
+                            <p class="text-sm font-medium text-slate-500 mb-3">CV Sumber Berkah Indonesia</p>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-softYellow-600 mt-1 shrink-0"></i>
+                                    <span>Mengamati alur produksi sirup jahe emprit, pengendalian mutu (QC), dan penerapan CPPOB.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-softYellow-600 mt-1 shrink-0"></i>
+                                    <span>Menginspeksi sanitasi, higiene personel, bahan baku, peralatan, serta kebersihan lingkungan produksi.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="ph-bold ph-check text-softYellow-600 mt-1 shrink-0"></i>
+                                    <span>Mengidentifikasi akar masalah mutu menggunakan <em>Fishbone Diagram</em> dan menyusun rekomendasi perbaikan.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: KETERAMPILAN (INTERAKTIF FILTER TABS) -->
+        <section id="keterampilan" class="py-16 lg:py-24 bg-white border-y border-pastelPink-100/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-pastelPink-500">Kompetensi</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-1">Keterampilan & Instrumen Lab</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">
+                        Kombinasi keahlian teknis operasional, pengoperasian instrumen laboratorium pangan, dan <em>soft skills</em> profesional.
+                    </p>
+                </div>
+
+                <!-- Tab Filter Keterampilan -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" role="tablist">
+                    <button onclick="filterSkills('all')" data-tab="all" class="skill-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm">
+                        Semua Keterampilan
+                    </button>
+                    <button onclick="filterSkills('teknis')" data-tab="teknis" class="skill-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-pastelPink-50 text-pastelPink-700 hover:bg-pastelPink-100">
+                        Teknis & Operasional
+                    </button>
+                    <button onclick="filterSkills('lab')" data-tab="lab" class="skill-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-softYellow-50 text-softYellow-800 hover:bg-softYellow-100">
+                        Peralatan Laboratorium
+                    </button>
+                    <button onclick="filterSkills('soft')" data-tab="soft" class="skill-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        Soft Skills
+                    </button>
+                </div>
+
+                <!-- Grid Kartu Keterampilan -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Kategori 1: Teknis & Operasional -->
+                    <div data-category="teknis" class="skill-card p-6 rounded-3xl bg-pastelPink-50/50 border border-pastelPink-100 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-pastelPink-200 text-pastelPink-700 flex items-center justify-center text-xl">
+                                <i class="ph-bold ph-clipboard-text"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Teknis & Operasional</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Microsoft Office (Word, Excel, PPT)</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Kepatuhan SOP</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Pemeriksaan & Penanganan Barang</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Inbound / Outbound & Bagging</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Pengelolaan Stok</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Pencatatan Transaksi</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Pelayanan Pelanggan</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Preparasi Sampel</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Analisis Kadar Air (Oven)</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Pengukuran pH</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-pastelPink-100 text-xs font-medium text-slate-700">Dasar Spektrofotometri UV-Vis</span>
+                        </div>
+                    </div>
+
+                    <!-- Kategori 2: Peralatan Laboratorium -->
+                    <div data-category="lab" class="skill-card p-6 rounded-3xl bg-softYellow-50/70 border border-softYellow-200 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-softYellow-200 text-softYellow-800 flex items-center justify-center text-xl">
+                                <i class="ph-bold ph-test-tube"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Peralatan Laboratorium</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">UV-Vis Spectrophotometer</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">Moisture Analyzer</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">pH Meter</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">Timbangan Analitik</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">Cabinet Dryer & Oven</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">Mikroskop</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">Centrifuge</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">Vortex Mixer</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">Hot Plate & Magnetic Stirrer</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">Water Bath & Desikator</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-softYellow-200 text-xs font-medium text-slate-700">Mikropipet, Pipet Volume & Glassware</span>
+                        </div>
+                    </div>
+
+                    <!-- Kategori 3: Soft Skills -->
+                    <div data-category="soft" class="skill-card p-6 rounded-3xl bg-gradient-to-b from-pastelPink-50/40 to-softYellow-50/50 border border-pastelPink-100 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white border border-pastelPink-100 text-pastelPink-700 flex items-center justify-center text-xl shadow-sm">
+                                <i class="ph-bold ph-users-three"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-slate-900">Soft Skills</h3>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-100 text-xs font-medium text-slate-700">
+                                <span>Ketelitian & Akurasi Data</span>
+                                <span class="w-2 h-2 rounded-full bg-pastelPink-500"></span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-100 text-xs font-medium text-slate-700">
+                                <span>Komunikasi Efektif</span>
+                                <span class="w-2 h-2 rounded-full bg-softYellow-300"></span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-100 text-xs font-medium text-slate-700">
+                                <span>Kerja Sama Tim</span>
+                                <span class="w-2 h-2 rounded-full bg-pastelPink-500"></span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-100 text-xs font-medium text-slate-700">
+                                <span>Disiplin & Tanggung Jawab</span>
+                                <span class="w-2 h-2 rounded-full bg-softYellow-300"></span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-100 text-xs font-medium text-slate-700">
+                                <span>Adaptasi & Manajemen Waktu</span>
+                                <span class="w-2 h-2 rounded-full bg-pastelPink-500"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PENDIDIKAN & SERTIFIKASI BAHASA -->
+        <section id="pendidikan" class="py-16 lg:py-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-softYellow-600">Latar Belakang Akademik</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mt-1">Pendidikan & Sertifikasi</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                    <!-- Kartu Pendidikan -->
+                    <div class="bg-white rounded-3xl p-7 border border-pastelPink-100 shadow-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-pastelPink-100 text-pastelPink-700 flex items-center justify-center text-2xl">
+                                    <i class="ph-duotone ph-graduation-cap"></i>
+                                </div>
+                                <span class="px-3.5 py-1 rounded-full bg-pastelPink-50 text-pastelPink-700 text-xs font-bold">Lulus 2026</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-slate-900">Universitas Ahmad Dahlan (UAD)</h3>
+                            <p class="text-pastelPink-700 font-medium text-sm mt-1">Sarjana Teknologi Pangan (S.TP.)</p>
+                            <p class="text-slate-500 text-sm mt-3 leading-relaxed">
+                                Fokus studi pada keamanan pangan, pengendalian mutu, sanitasi industri (CPPOB), pengolahan hasil pertanian, serta analisis kimia dan mikrobiologi pangan.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500">Indeks Prestasi Kumulatif</span>
+                            <span class="font-heading font-extrabold text-xl text-slate-900 bg-softYellow-100 px-3.5 py-1 rounded-xl border border-softYellow-200">3,42 / 4,00</span>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Sertifikasi ADEPT -->
+                    <div class="bg-white rounded-3xl p-7 border border-softYellow-200 shadow-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-softYellow-100 text-softYellow-800 flex items-center justify-center text-2xl">
+                                    <i class="ph-duotone ph-certificate"></i>
+                                </div>
+                                <span class="px-3.5 py-1 rounded-full bg-softYellow-100 text-softYellow-800 text-xs font-bold">20 Mei 2026 – 20 Mei 2027</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-slate-900">Ahmad Dahlan English Proficiency Test (ADEPT)</h3>
+                            <p class="text-slate-500 font-medium text-sm mt-1">Ahmad Dahlan Language Center</p>
+                            
+                            <!-- Rincian Skor -->
+                            <div class="grid grid-cols-3 gap-2.5 mt-5">
+                                <div class="p-3 rounded-2xl bg-creamBg border border-slate-100 text-center">
+                                    <span class="block text-[11px] text-slate-400 font-medium">Listening</span>
+                                    <span class="font-heading font-bold text-slate-800 text-base">51</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-creamBg border border-slate-100 text-center">
+                                    <span class="block text-[11px] text-slate-400 font-medium">Structure</span>
+                                    <span class="font-heading font-bold text-slate-800 text-base">92</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-creamBg border border-slate-100 text-center">
+                                    <span class="block text-[11px] text-slate-400 font-medium">Reading</span>
+                                    <span class="font-heading font-bold text-slate-800 text-base">90</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500">Total Skor ADEPT</span>
+                            <span class="font-heading font-extrabold text-xl text-pastelPink-700 bg-pastelPink-50 px-3.5 py-1 rounded-xl border border-pastelPink-100">524</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: KONTAK & FOOTER CTA -->
+        <section id="kontak" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-pastelPink-100 via-pastelPink-50 to-softYellow-100 border border-pastelPink-200/70 p-8 sm:p-12 lg:p-16 text-center relative overflow-hidden shadow-soft">
+                
+                <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/80 text-pastelPink-700 text-xs font-bold tracking-wide shadow-sm">
+                        Mari Terhubung
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
+                        Siap Memberikan Kontribusi Terbaik untuk Tim Anda
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Tertarik berdiskusi mengenai posisi di bidang Quality Control / Assurance (QA/QC), Produksi Pangan, Logistik Gudang, atau Administrasi? Jangan ragu untuk menghubungi saya langsung.
+                    </p>
+
+                    <!-- Kartu Kontak Interaktif (Klik untuk Salin / Buka) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-left">
+                        <!-- WhatsApp -->
+                        <div class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-white flex items-center justify-between gap-3 shadow-sm">
+                            <a href="https://wa.me/6281266633792" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                                    <i class="ph-fill ph-whatsapp-logo"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-medium">WhatsApp / Telepon</span>
+                                    <span class="font-heading font-bold text-slate-800 text-sm group-hover:text-emerald-700 transition-colors">+62 812-6663-3792</span>
+                                </div>
+                            </a>
+                            <button onclick="copyToClipboard('+6281266633792', 'Nomor WhatsApp berhasil disalin!')" title="Salin Nomor" class="p-2.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                                <i class="ph ph-copy text-lg"></i>
+                            </button>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-white flex items-center justify-between gap-3 shadow-sm">
+                            <a href="mailto:naufalaf22@gmail.com" class="flex items-center gap-3 group">
+                                <div class="w-11 h-11 rounded-xl bg-pastelPink-50 text-pastelPink-600 flex items-center justify-center text-xl group-hover:scale-105 transition-transform">
+                                    <i class="ph-fill ph-envelope-simple"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-slate-400 font-medium">Email Profesional</span>
+                                    <span class="font-heading font-bold text-slate-800 text-sm group-hover:text-pastelPink-700 transition-colors">naufalaf22@gmail.com</span>
+                                </div>
+                            </a>
+                            <button onclick="copyToClipboard('naufalaf22@gmail.com', 'Alamat email berhasil disalin!')" title="Salin Email" class="p-2.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                                <i class="ph ph-copy text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Unduh CV di Bagian Kontak -->
+                    <div class="pt-2">
+                        <button onclick="downloadCV()" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-soft transition-all cursor-pointer">
+                            <i class="ph-bold ph-download-simple text-softYellow-300 text-lg"></i>
+                            <span>Simpan / Unduh Versi CV ATS (PDF)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER MINIMALIS -->
+    <footer class="border-t border-pastelPink-100 bg-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-heading font-bold text-slate-800">Naufal Abdul Fatwa</span>
+                <span>&bull;</span>
+                <span>Sarjana Teknologi Pangan</span>
+            </div>
+            <p class="italic text-slate-400">"A journey of Knowledge, Care & Impact"</p>
+            <p>&copy; 2026 Naufal Abdul Fatwa. Yogyakarta.</p>
+        </div>
+    </footer>
+
+    </div> <!-- Akhir #web-portfolio -->
+
+    <!-- DOKUMEN CV ATS-FRIENDLY KHUSUS CETAK / SIMPAN PDF (Tersembunyi di layar web, otomatis aktif saat tombol Unduh CV diklik) -->
+    <div id="printable-cv" class="hidden font-sans text-slate-900 max-w-4xl mx-auto leading-snug">
+        <!-- Header CV -->
+        <div class="border-b-2 border-slate-800 pb-2.5 mb-3">
+            <h1 class="text-2xl font-bold tracking-tight uppercase text-slate-900">NAUFAL ABDUL FATWA</h1>
+            <p class="text-sm font-semibold text-slate-700">Sarjana Teknologi Pangan</p>
+            <p class="text-xs text-slate-600 mt-1">
+                Yogyakarta, Indonesia | WhatsApp: +62 812-6663-3792 | Email: naufalaf22@gmail.com
+            </p>
+        </div>
+
+        <!-- Profil Profesional -->
+        <div class="mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider border-b border-slate-300 pb-0.5 mb-1.5 text-slate-900">Profil Profesional</h2>
+            <p class="text-xs text-slate-700 text-justify leading-relaxed">
+                Lulusan Sarjana Teknologi Pangan Universitas Ahmad Dahlan (2026), IPK 3,42. Berpengalaman dalam operasional gudang, pelayanan pelanggan, penjualan digital, dan praktik kerja di industri pangan. Terbiasa mengikuti SOP, memeriksa serta menangani barang, mencatat transaksi, menggunakan Microsoft Office, dan mengoperasikan peralatan laboratorium. Memiliki komunikasi, ketelitian, kerja sama tim, dan kemampuan adaptasi yang baik.
+            </p>
+        </div>
+
+        <!-- Pengalaman Kerja -->
+        <div class="mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider border-b border-slate-300 pb-0.5 mb-1.5 text-slate-900">Pengalaman Kerja</h2>
+            
+            <div class="mb-2">
+                <div class="flex justify-between items-baseline text-xs">
+                    <span class="font-bold text-slate-900">Carwash Attendant | Atisamudro Carwash - Gabusan, Bantul, Yogyakarta</span>
+                    <span class="font-medium text-slate-600">Sep – Nov 2026</span>
+                </div>
+                <ul class="list-disc list-inside text-xs text-slate-700 mt-0.5 space-y-0.5">
+                    <li>Membersihkan bagian eksterior dan interior kendaraan sesuai standar pelayanan.</li>
+                    <li>Mengoperasikan peralatan sesuai prosedur keselamatan serta menjaga kebersihan area kerja.</li>
+                    <li>Memastikan kualitas hasil pencucian dan memberikan pelayanan kepada pelanggan.</li>
+                </ul>
+            </div>
+
+            <div class="mb-2">
+                <div class="flex justify-between items-baseline text-xs">
+                    <span class="font-bold text-slate-900">Independent Online Seller (Digital Goods & E-Commerce)</span>
+                    <span class="font-medium text-slate-600">Agu 2025 – Jul 2026</span>
+                </div>
+                <ul class="list-disc list-inside text-xs text-slate-700 mt-0.5 space-y-0.5">
+                    <li>Mengelola penjualan item virtual, pembaruan stok, dan informasi harga melalui platform digital.</li>
+                    <li>Mencatat transaksi, melayani pembeli, serta menangani pertanyaan dan keluhan pelanggan.</li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="flex justify-between items-baseline text-xs">
+                    <span class="font-bold text-slate-900">Warehouse Operations Staff | Shopee Express</span>
+                    <span class="font-medium text-slate-600">Jul 2023 – Agu 2024</span>
+                </div>
+                <ul class="list-disc list-inside text-xs text-slate-700 mt-0.5 space-y-0.5">
+                    <li>Menangani inbound, penerimaan, pemeriksaan fisik, dan verifikasi barang masuk.</li>
+                    <li>Melaksanakan outbound, penyortiran, pengelompokan paket, dan bagging sesuai SOP.</li>
+                    <li>Menjaga ketelitian data, produktivitas, dan koordinasi dengan tim operasional.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Pengalaman Praktik Kerja Lapangan -->
+        <div class="mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider border-b border-slate-300 pb-0.5 mb-1.5 text-slate-900">Pengalaman Praktik Kerja Lapangan</h2>
+            <div class="flex justify-between items-baseline text-xs">
+                <span class="font-bold text-slate-900">Praktik Kerja Lapangan | CV Sumber Berkah Indonesia</span>
+                <span class="font-medium text-slate-600">Apr – Jul 2023</span>
+            </div>
+            <ul class="list-disc list-inside text-xs text-slate-700 mt-0.5 space-y-0.5">
+                <li>Mengamati produksi sirup jahe emprit, pengendalian mutu, dan penerapan CPPOB.</li>
+                <li>Menginspeksi sanitasi, higiene, bahan baku, peralatan, dan kebersihan lingkungan produksi.</li>
+                <li>Mengidentifikasi akar masalah dengan Fishbone Diagram dan menyusun rekomendasi perbaikan.</li>
+            </ul>
+        </div>
+
+        <!-- Pendidikan -->
+        <div class="mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider border-b border-slate-300 pb-0.5 mb-1.5 text-slate-900">Pendidikan</h2>
+            <div class="flex justify-between items-baseline text-xs">
+                <span class="font-bold text-slate-900">Universitas Ahmad Dahlan (UAD) | Sarjana Teknologi Pangan (S.TP.)</span>
+                <span class="font-medium text-slate-600">IPK 3,42 | Lulus 2026</span>
+            </div>
+        </div>
+
+        <!-- Sertifikasi dan Kemampuan Bahasa -->
+        <div class="mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider border-b border-slate-300 pb-0.5 mb-1.5 text-slate-900">Sertifikasi dan Kemampuan Bahasa</h2>
+            <p class="text-xs text-slate-700">
+                <span class="font-semibold text-slate-900">Ahmad Dahlan English Proficiency Test (ADEPT)</span> - Ahmad Dahlan Language Center | 20 Mei 2026 – 20 Mei 2027. Total skor <strong>524</strong> (Listening 51; Structure & Written Expression 92; Reading 90).
+            </p>
+        </div>
+
+        <!-- Keterampilan -->
+        <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider border-b border-slate-300 pb-0.5 mb-1.5 text-slate-900">Keterampilan</h2>
+            <div class="text-xs text-slate-700 space-y-1">
+                <p><strong class="text-slate-900">Teknis & Operasional:</strong> Microsoft Office (Word, Excel, PowerPoint), SOP, pemeriksaan dan penanganan barang, inbound/outbound, bagging, pengelolaan stok, pencatatan transaksi, pelayanan pelanggan, preparasi sampel, analisis kadar air metode oven, pengukuran pH, dan dasar spektrofotometri UV-Vis.</p>
+                <p><strong class="text-slate-900">Laboratorium:</strong> Cabinet Dryer, oven, timbangan analitik, vortex mixer, mikroskop, UV-Vis spectrophotometer, pH meter, moisture analyzer, hot plate, magnetic stirrer, water bath, desikator, centrifuge, mikropipet, pipet volume, dan peralatan gelas.</p>
+                <p><strong class="text-slate-900">Soft Skills:</strong> Komunikasi, ketelitian, kerja sama tim, disiplin, tanggung jawab, adaptasi, dan manajemen waktu.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERAKTIVITAS -->
+    <script>
+        // 0. Fungsi Unduh CV (Membuka dialog Simpan sebagai PDF dengan format CV ATS 1 Halaman)
+        function downloadCV() {
+            showToast('Menyiapkan dokumen CV PDF... Pilih "Simpan sebagai PDF"');
+            setTimeout(() => {
+                window.print();
+            }, 350);
+        }
+
+        // 1. Toggle Menu Navigasi Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Filter Tab Keterampilan
+        function filterSkills(category) {
+            const tabs = document.querySelectorAll('.skill-tab');
+            const cards = document.querySelectorAll('.skill-card');
+
+            // Update gaya tombol tab aktif
+            tabs.forEach(tab => {
+                if (tab.dataset.tab === category) {
+                    tab.classList.remove('bg-pastelPink-50', 'text-pastelPink-700', 'bg-softYellow-50', 'text-softYellow-800', 'bg-slate-100', 'text-slate-700');
+                    tab.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+                } else {
+                    tab.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+                    if (tab.dataset.tab === 'teknis') {
+                        tab.classList.add('bg-pastelPink-50', 'text-pastelPink-700');
+                    } else if (tab.dataset.tab === 'lab') {
+                        tab.classList.add('bg-softYellow-50', 'text-softYellow-800');
+                    } else {
+                        tab.classList.add('bg-slate-100', 'text-slate-700');
+                    }
+                }
+            });
+
+            // Tampilkan / sembunyikan kartu sesuai kategori
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                    card.classList.add('block');
+                } else {
+                    card.classList.add('hidden');
+                    card.classList.remove('block');
+                }
+            });
+        }
+
+        // 3. Fungsi Salin ke Clipboard + Toast Notification (Tanpa alert)
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                console.error('Gagal menyalin teks:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 4. Ilustrasi Potret Formal Tertanam (SVG Data URI) & Unggah Foto Lokal Instan
+        function renderEmbeddedAvatar(imgEl) {
+            imgEl.onerror = null;
+            const svgPortrait = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#1D4ED8"/>
+                        <stop offset="100%" stop-color="#1E40AF"/>
+                    </linearGradient>
+                </defs>
+                <rect width="200" height="200" fill="url(#bg)"/>
+                <!-- Bahu & Jas Hitam -->
+                <path d="M22 200 C25 152, 62 140, 100 140 C138 140, 175 152, 178 200 Z" fill="#0F172A"/>
+                <!-- Kemeja Putih & Dasi -->
+                <polygon points="82,140 118,140 100,192" fill="#FFFFFF"/>
+                <polygon points="95,150 105,150 107,196 93,196" fill="#1E293B"/>
+                <polygon points="94,146 106,146 103,154 97,154" fill="#0F172A"/>
+                <!-- Leher -->
+                <rect x="87" y="116" width="26" height="28" rx="8" fill="#E8B89A"/>
+                <!-- Telinga -->
+                <ellipse cx="64" cy="94" rx="6" ry="11" fill="#E8B89A"/>
+                <ellipse cx="136" cy="94" rx="6" ry="11" fill="#E8B89A"/>
+                <!-- Wajah -->
+                <path d="M66 76 C66 48, 134 48, 134 76 C134 112, 120 128, 100 128 C80 128, 66 112, 66 76 Z" fill="#F3C6A8"/>
+                <!-- Rambut Belah Tengah -->
+                <path d="M63 82 C60 44, 82 32, 100 38 C118 32, 140 44, 137 82 C134 64, 118 56, 100 52 C82 56, 66 64, 63 82 Z" fill="#0F172A"/>
+                <!-- Alis & Mata -->
+                <path d="M76 78 Q85 74 93 78" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M107 78 Q115 74 124 78" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <circle cx="85" cy="86" r="3.5" fill="#0F172A"/>
+                <circle cx="115" cy="86" r="3.5" fill="#0F172A"/>
+                <!-- Hidung & Senyum Tipis -->
+                <path d="M100 86 L97 100 L103 100" stroke="#D19A7A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <path d="M90 111 Q100 115 110 111" stroke="#B87A62" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgPortrait);
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('profile-photo');
+                img.src = e.target.result;
+                try {
+                    localStorage.setItem('naufal_custom_photo', e.target.result);
+                    showToast('Foto profil berhasil diperbarui!');
+                } catch (err) {
+                    showToast('Foto tampil di layar (ukuran file terlalu besar untuk disimpan permanen).');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Muat foto tersimpan jika pengguna pernah mengunggahnya di browser
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedPhoto = localStorage.getItem('naufal_custom_photo');
+            if (savedPhoto) {
+                document.getElementById('profile-photo').src = savedPhoto;
+            }
+        });
+    </script>
+</body>
+</html>
